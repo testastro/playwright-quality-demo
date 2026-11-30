@@ -143,3 +143,8 @@
 ## W4·D4 (25/11) – Done: docs/WHY.md (Context, Options, Decisions, Trade-offs, At team scale), PR #15 merged.
 - Stuck: couldn't name the 3-browser trade-off alone; WHY.md mostly drafted with tutor help.
 - Learned: trade-off pattern "We get X, but we pay Y"; WHY.md answers the CTO's "why" in advance.
+
+## R1 – Syntax review (2026-11-29 → 11-30)
+- Done: quiz 2/5 → wrote 8 syntax patterns from blank (scratch.ts + skeleton.spec.ts 1 passed), explained cart.spec.ts, CHEATSHEET Syntax.
+- Stuck: brackets mix-up ({ } vs ( ) vs [ ]), `Const` capital, unsaved file before running.
+- Learned: test isolation — each test gets a fresh page, so login lives in beforeEach.
