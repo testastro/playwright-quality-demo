@@ -148,3 +148,7 @@
 - Done: quiz 2/5 → wrote 8 syntax patterns from blank (scratch.ts + skeleton.spec.ts 1 passed), explained cart.spec.ts, CHEATSHEET Syntax.
 - Stuck: brackets mix-up ({ } vs ( ) vs [ ]), `Const` capital, unsaved file before running.
 - Learned: test isolation — each test gets a fresh page, so login lives in beforeEach.
+### R2 – UI commands (30/11)
+- Done: viết lại từ trang trắng login (2), cart + beforeEach (2), checkout (1) — tất cả pass, 2 gợi ý; CHEATSHEET mục UI.
+- Stuck: đoán test id (error_message, checkout_complete_container); gõ sai tên file card.spec.ts.
+- Learned: getBy = TÌM, toHave = KIỂM; đừng đoán locator → Pick locator; getByRole > getByTestId > CSS.

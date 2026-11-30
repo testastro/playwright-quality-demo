@@ -13,3 +13,32 @@
 | test + expect | `test('name', async ({ page }) => { await page.goto(url); await expect(page).toHaveTitle('Swag Labs'); });` | One test case = steps + check · every browser step and every expect needs `await` |
 
 **Always:** lowercase `const` · Cmd+S before running (watch for ● on the tab)
+
+## UI
+
+Khuôn chung: `await <TÌM phần tử>.<THAO TÁC>();` · `await expect(<CÁI CẦN KIỂM>).<KIỂM>(<mong đợi>);`
+getBy = TÌM · toHave/toBe/toContain = KIỂM
+
+### Mở trang
+- `await page.goto('https://www.saucedemo.com');` → mở trang web
+
+### TÌM (locator) — ưu tiên từ trên xuống
+- `page.getByRole('button', { name: 'Login' })` → tìm theo vai trò + tên người dùng nhìn thấy (bền nhất, giống cách người dùng thấy)
+- `page.getByPlaceholder('Username')` → tìm ô nhập theo chữ mờ gợi ý bên trong
+- `page.getByText('Products')` → tìm theo chữ hiển thị (khớp một phần, dễ bắt nhầm → cẩn thận)
+- `page.getByTestId('login-button')` → tìm theo data-test do dev gắn (dùng khi không có role/tên rõ ràng). ĐỪNG ĐOÁN tên → Pick locator / Inspect
+
+### Thao tác
+- `.fill('standard_user')` → điền chữ vào ô
+- `.click()` → bấm
+
+### KIỂM (assertion)
+- `expect(page).toHaveURL(/inventory/)` → URL trang chứa chữ (dùng `page`, không cần getBy)
+- `expect(<locator>).toBeVisible()` → phần tử đang hiện
+- `expect(<locator>).toHaveText('1')` → chữ trong phần tử ĐÚNG BẰNG
+- `expect(<locator>).toContainText('locked out')` → chữ trong phần tử CÓ CHỨA (phân biệt hoa/thường)
+- `expect(<locator>).toHaveCount(0)` → số phần tử tìm thấy = 0 (biến mất hẳn)
+- `expect(<locator>).not.toBeVisible()` → `not` = đảo ngược mọi kiểm (không hiện)
+
+### Precondition
+- `test.beforeEach(async ({ page }) => { ...login... });` → chạy TRƯỚC MỖI test trong describe
