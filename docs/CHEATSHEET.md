@@ -42,3 +42,15 @@ getBy = TÌM · toHave/toBe/toContain = KIỂM
 
 ### Precondition
 - `test.beforeEach(async ({ page }) => { ...login... });` → chạy TRƯỚC MỖI test trong describe
+
+## CLI + config
+| Muốn | Lệnh |
+|---|---|
+| Chạy tất cả / 1 file | `npx playwright test` / `... test tests/ui/login.spec.ts` |
+| Theo project / tag / trừ tag | `--project=api` / `--grep @smoke` / `--grep-invert @flaky` |
+| Debug | `--ui` · `--headed` · `--trace on` |
+| Soi flaky | `--repeat-each=5` · `--retries=2` |
+| Báo cáo / sinh code | `npx playwright show-report [thư mục]` · `npx playwright codegen <url>` |
+
+Config (mặc định cho mọi lần chạy; CLI ghi đè 1 lần):
+testDir · projects · retries · reporter · use: { baseURL, testIdAttribute, trace }

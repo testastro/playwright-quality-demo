@@ -152,3 +152,7 @@
 - Done: viết lại từ trang trắng login (2), cart + beforeEach (2), checkout (1) — tất cả pass, 2 gợi ý; CHEATSHEET mục UI.
 - Stuck: đoán test id (error_message, checkout_complete_container); gõ sai tên file card.spec.ts.
 - Learned: getBy = TÌM, toHave = KIỂM; đừng đoán locator → Pick locator; getByRole > getByTestId > CSS.
+## R3 (02/12) – CLI + debug + config
+- Done: 12 lệnh CLI (grep/grep-invert/project/ui/headed/repeat-each/retries/trace/show-report/codegen), 7 khoá config, fail → UI mode → git restore
+- Stuck: nhóm lệnh debug/công cụ (headed, repeat-each, show-report, codegen); show-report cần thư mục không phải file
+- Learned: CI khác máy local (máy sạch, chậm, thiếu biến) → Log → Trace → Compare → Fix → Green
