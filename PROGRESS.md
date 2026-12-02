@@ -156,3 +156,7 @@
 - Done: 12 lệnh CLI (grep/grep-invert/project/ui/headed/repeat-each/retries/trace/show-report/codegen), 7 khoá config, fail → UI mode → git restore
 - Stuck: nhóm lệnh debug/công cụ (headed, repeat-each, show-report, codegen); show-report cần thư mục không phải file
 - Learned: CI khác máy local (máy sạch, chậm, thiếu biến) → Log → Trace → Compare → Fix → Green
+## R4 (02/12) – API: GET + assertion
+- Done: tự viết 3 test API từ trang trắng (GET list 200, GET by id toHaveProperty, unknown id 404) – 3 passed; 8 status code
+- Stuck: quiz json()/toHaveProperty, bảng status code; đóng test }; ; quên baseURL
+- Learned: 401 = ai? (authentication), 403 = không được phép (authorization); API test nhanh + ổn định → pyramid

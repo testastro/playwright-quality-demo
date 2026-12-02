@@ -54,3 +54,12 @@ getBy = TÌM · toHave/toBe/toContain = KIỂM
 
 Config (mặc định cho mọi lần chạy; CLI ghi đè 1 lần):
 testDir · projects · retries · reporter · use: { baseURL, testIdAttribute, trace }
+
+## API 1 (GET)
+test('...', async ({ request }) => {
+  const response = await request.get(`/booking/${id}`);
+  expect(response.status()).toBe(200);
+  const body = await response.json();
+  expect(body).toHaveProperty('firstname');
+});
+Status: 200 OK · 201 Created · 204 No Content · 400 sai dữ liệu · 401 chưa xác thực (ai?) · 403 không có quyền · 404 không thấy · 500 lỗi server
