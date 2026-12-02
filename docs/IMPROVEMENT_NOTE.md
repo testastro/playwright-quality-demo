@@ -15,3 +15,8 @@
 - Lệnh = npx playwright test + [file/filter] + [--công tắc]; show-report và codegen KHÔNG có chữ test
 - Lại viết expect page → nhớ "Chờ–Kiểm–Cái gì–Phải thế nào": await expect(page).toHaveURL(...)
 - show-report cần THƯ MỤC, không phải file index.html; kéo thư mục vào terminal để dán đường dẫn
+## R4 (02/12) – API GET
+- Lại đóng test bằng }; → mở ( { thì đóng } ) : "đóng hộp trong trước"
+- Quên baseURL khi chạy file API bằng project chromium → test.use({ baseURL: '...' }) ở đầu file
+- status() = nhãn phong bì (không await) · json() = mở thư đọc (phải await)
+- id "không tồn tại" phải thật lớn (999999999), không thì có ngày test fail vì data thật
