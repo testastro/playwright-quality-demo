@@ -20,3 +20,13 @@
 - Quên baseURL khi chạy file API bằng project chromium → test.use({ baseURL: '...' }) ở đầu file
 - status() = nhãn phong bì (không await) · json() = mở thư đọc (phải await)
 - id "không tồn tại" phải thật lớn (999999999), không thì có ngày test fail vì data thật
+## R5 — API CRUD + token (2026-12-06)
+| Lỗi tôi hay mắc | Cách nhớ |
+|---|---|
+| Chạy `--project=api` cho file practice → "No tests found" | Project `api` chỉ tìm trong `tests/api` (testDir). File practice → `--project=chromium` |
+| Chạy test khi file chưa lưu → kết quả cũ | Tab có chấm ● = chưa lưu → Cmd+S trước khi chạy |
+| Gọi GET nhưng không `expect` → false pass | Biến bị mờ = chưa dùng = chưa kiểm gì |
+| Kiểm 403 trên response của POST | Tên biến không đổi loại request. `expect` phải đặt trên đúng response cần kiểm |
+| DELETE `/booking` không có id → 404 | Negative test cần 2 nhịp: POST lấy id → DELETE `/booking/${id}` không headers |
+| Quên khác biệt PUT/PATCH | PUT = nộp lại cả bộ hồ sơ · **P**ATCH = **P**hần (phiếu đính chính) |
+| Nói "can change" khi ý là không được phép | Câu security: nhấn **CANNOT** |
