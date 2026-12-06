@@ -63,3 +63,16 @@ test('...', async ({ request }) => {
   expect(body).toHaveProperty('firstname');
 });
 Status: 200 OK · 201 Created · 204 No Content · 400 sai dữ liệu · 401 chưa xác thực (ai?) · 403 không có quyền · 404 không thấy · 500 lỗi server
+## API 2 — POST / PUT / PATCH / DELETE + token
+| Mẫu | Dùng làm gì |
+|---|---|
+| `async ({ request }) =>` | Test API dùng `request`; test UI dùng `page` (fixture = đồ nghề phát sẵn) |
+| `request.post('/auth', { data: { username, password } })` | Lấy token → `(await res.json()).token` |
+| `request.post('/booking', { data: bookingData })` | Tạo mới → `(await res.json()).bookingid` |
+| `request.put(url, { data: {...bookingData, firstname: 'Linh'}, headers })` | Thay TOÀN BỘ (gửi đủ field) |
+| `request.patch(url, { data: { firstname: 'Linh' }, headers })` | Sửa MỘT PHẦN (chỉ field cần đổi) |
+| `request.delete(url, { headers })` | Xoá → restful-booker trả 201, GET lại → 404 |
+| `headers: { 'Cookie': \`token=${token}\` }` | Gửi token (restful-booker dùng Cookie) |
+| `...bookingData` | Chép hết field của object vào object mới |
+| Negative auth | Gửi DELETE KHÔNG headers → expect 403 (chuẩn HTTP: 401; expected lấy theo spec) |
+| Khuôn tên test | `'đối tượng: hành động → kết quả'` — vd `'booking: delete without token → 403'` |

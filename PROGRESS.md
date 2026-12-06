@@ -160,3 +160,7 @@
 - Done: tự viết 3 test API từ trang trắng (GET list 200, GET by id toHaveProperty, unknown id 404) – 3 passed; 8 status code
 - Stuck: quiz json()/toHaveProperty, bảng status code; đóng test }; ; quên baseURL
 - Learned: 401 = ai? (authentication), 403 = không được phép (authorization); API test nhanh + ổn định → pyramid
+## R5 — API: POST/PUT/PATCH/DELETE + token + negative (04/12 + 06/12)
+- **Done:** Chuỗi auth → POST → GET → PATCH → DELETE 201 → GET 404 + negative DELETE không token → 403, 2 passed. Thí nghiệm PUT thiếu field fail vs PATCH pass. Nói 60s tự nói trước, nói lại đủ 4 ý.
+- **Stuck:** Đặt tên test; kiểm `expect` trên nhầm response (POST thay vì DELETE); DELETE thiếu id → 404. 2 lần gợi ý.
+- **Learned:** PUT = thay toàn bộ, PATCH = sửa một phần; negative auth test = kiểm security; `--project` theo testDir; biến mờ = chưa expect (false pass).
