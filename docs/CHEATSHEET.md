@@ -76,3 +76,13 @@ Status: 200 OK · 201 Created · 204 No Content · 400 sai dữ liệu · 401 ch
 | `...bookingData` | Chép hết field của object vào object mới |
 | Negative auth | Gửi DELETE KHÔNG headers → expect 403 (chuẩn HTTP: 401; expected lấy theo spec) |
 | Khuôn tên test | `'đối tượng: hành động → kết quả'` — vd `'booking: delete without token → 403'` |
+## API test design (checklist cho 1 endpoint)
+| Loại | Ví dụ POST /booking → kỳ vọng |
+|---|---|
+| Positive | body đủ → 200 + bookingid + GET khớp |
+| Negative | thiếu firstname / totalprice "abc" → 400 |
+| Auth | không token → 200 (POST public theo spec) · DELETE không token → 403 |
+| Boundary | totalprice -1 → 400 · 0 theo spec · 1 → 200 |
+| JSON structure | toHaveProperty('bookingid'), booking.firstname… |
+| Cleanup | cuối test DELETE (Cookie token) → 201 |
+- Test data: mỗi test tự tạo + tự dọn · password qua process.env (CI: secrets)
