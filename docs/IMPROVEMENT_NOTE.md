@@ -30,3 +30,8 @@
 | DELETE `/booking` không có id → 404 | Negative test cần 2 nhịp: POST lấy id → DELETE `/booking/${id}` không headers |
 | Quên khác biệt PUT/PATCH | PUT = nộp lại cả bộ hồ sơ · **P**ATCH = **P**hần (phiếu đính chính) |
 | Nói "can change" khi ý là không được phép | Câu security: nhấn **CANNOT** |
+## R6
+- test.use({ baseURL: '...' }) → luôn là object có nhãn, không truyền chuỗi trơn
+- request.get / .json() → luôn có await ("hỏi server thì phải đợi"); status() có ngoặc
+- Expected lấy từ spec: API trả 500 thay vì 400 → log bug, KHÔNG sửa test cho xanh
+- PUT = nộp lại cả bộ hồ sơ (thiếu field → lỗi) · PATCH = tờ đính chính (sửa 1 field)

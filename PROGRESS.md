@@ -164,3 +164,7 @@
 - **Done:** Chuỗi auth → POST → GET → PATCH → DELETE 201 → GET 404 + negative DELETE không token → 403, 2 passed. Thí nghiệm PUT thiếu field fail vs PATCH pass. Nói 60s tự nói trước, nói lại đủ 4 ý.
 - **Stuck:** Đặt tên test; kiểm `expect` trên nhầm response (POST thay vì DELETE); DELETE thiếu id → 404. 2 lần gợi ý.
 - **Learned:** PUT = thay toàn bộ, PATCH = sửa một phần; negative auth test = kiểm security; `--project` theo testDir; biến mờ = chưa expect (false pass).
+## R6 — 2026-12-08 · API test design + test data
+- Done: checklist 6 loại cho POST /booking; tự viết test thiếu firstname (phát hiện bug 500 thay vì 400) + test tự tạo/tự dọn data có token; process.env (API_PASSWORD=wrong → 403); nói 60s 2 lần.
+- Stuck: test.use thiếu { baseURL: }; thiếu await khi GET (.resolves) → "Request context disposed"; quên PUT vs PATCH.
+- Learned: expected lấy từ spec, không từ hành vi hiện tại; mỗi test tự tạo và tự dọn data; password qua biến môi trường.
